@@ -1,0 +1,4 @@
+xsetroot -solid '#1e2226'
+xset s off -dpms
+(sleep 1; xterm -geometry 76x12-0-0 -fa Monospace -fs 8 -title Monitor -e htop -d 30) &
+[ "${AUTOSTART_BROWSER:-1}" = "1" ] && (sleep 2; chromium-lite) &

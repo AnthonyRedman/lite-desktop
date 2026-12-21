@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+<menu id="root-menu" label="Lite">
+  <item label="Browser"><action name="Execute"><command>chromium-lite</command></action></item>
+  <item label="Browser (WebGL mode)"><action name="Execute"><command>env CHROME_MODE=webgl chromium-lite</command></action></item>
+  <item label="Roblox (Sober)"><action name="Execute"><command>flatpak run org.vinegarhq.Sober</command></action></item>
+  <item label="Terminal"><action name="Execute"><command>xterm -fa Monospace -fs 10</command></action></item>
+  <item label="Monitor (htop)"><action name="Execute"><command>xterm -fa Monospace -fs 8 -e htop</command></action></item>
+  <separator/>
+  <menu id="res" label="Resolution (live)">
+    <item label="854x480"><action name="Execute"><command>lite res 854x480</command></action></item>
+    <item label="960x540"><action name="Execute"><command>lite res 960x540</command></action></item>
+    <item label="1280x720"><action name="Execute"><command>lite res 1280x720</command></action></item>
+    <item label="1600x900"><action name="Execute"><command>lite res 1600x900</command></action></item>
+  </menu>
+  <item label="Restart display (applies lite set)"><action name="Execute"><command>lite restart</command></action></item>
+</menu>
+</openbox_menu>

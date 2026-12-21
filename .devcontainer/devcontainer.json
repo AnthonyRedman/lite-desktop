@@ -1,0 +1,21 @@
+{
+  "name": "Lite Desktop (2-core)",
+  "build": { "dockerfile": "Dockerfile", "context": "." },
+  "remoteUser": "desk",
+  "updateRemoteUserUID": true,
+  "privileged": true,
+  "runArgs": ["--shm-size=1gb"],
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": {
+    "DISPLAY": ":1",
+    "LP_NUM_THREADS": "2",
+    "MESA_GLTHREAD": "true"
+  },
+  "forwardPorts": [6901, 4902],
+  "portsAttributes": {
+    "6901": { "label": "Desktop (KasmVNC)", "onAutoForward": "openBrowser", "protocol": "http" },
+    "4902": { "label": "Audio (open in 2nd tab)", "onAutoForward": "notify", "protocol": "http" }
+  },
+  "postStartCommand": "bash .devcontainer/scripts/entrypoint.sh",
+  "customizations": { "vscode": { "settings": { "telemetry.telemetryLevel": "off" } } }
+}

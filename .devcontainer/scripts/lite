@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+P=/workspaces/persistent-data; E="$P/lite.env"; D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+setkv() { touch "$E"; grep -v "^$1=" "$E" > "$E.t"; echo "$1=$2" >> "$E.t"; mv "$E.t" "$E"; }
+case "${1:-}" in
+  status) . "$D/../config/defaults.env"; [ -f "$E" ] && . "$E"
+          echo "RES=$RES FPS=$FPS DEPTH=$DEPTH QMIN=$QMIN QMAX=$QMAX CHROME_MODE=$CHROME_MODE"
+          uptime; free -m; swapon --show; ps -eo pid,ni,pcpu,pmem,comm --sort=-pcpu | head -8 ;;
+  set)    shift; for kv in "$@"; do setkv "${kv%%=*}" "${kv#*=}"; done; echo "Saved. Run: lite restart" ;;
+  res)    setkv RES "$2"; DISPLAY=:1 xrandr --fb "$2" 2>/dev/null && echo "Live resize to $2" || echo "Saved $2; run: lite restart (or use web UI Remote Resizing)" ;;
+  fps)    setkv FPS "$2"; echo "Saved. Run: lite restart (or change live in web UI > Settings > Stream Quality)" ;;
+  quality) setkv QMIN "$2"; setkv QMAX "${3:-$2}"; echo "Saved. Run: lite restart" ;;
+  restart) setsid nohup bash "$D/start-desktop.sh" >/tmp/lite.log 2>&1 & echo "Restarting display... reload the browser tab in ~5s" ;;
+  *) echo "usage: lite status | set K=V.. | res WxH | fps N | quality MIN [MAX] | restart"
+     echo "keys: RES FPS DEPTH QMIN QMAX CHROME_MODE(fast|webgl) AUTOSTART_BROWSER ZRAM_SIZE" ;;
+esac

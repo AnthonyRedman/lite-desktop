@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+D="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$D/../config/defaults.env"; [ -f /workspaces/persistent-data/lite.env ] && . /workspaces/persistent-data/lite.env
+F=(--no-sandbox --start-maximized --no-first-run --no-default-browser-check --password-store=basic
+   --enable-low-end-device-mode --renderer-process-limit=3
+   --disk-cache-dir=/tmp/chromium-cache --disk-cache-size=52428800
+   --disable-smooth-scrolling --animation-duration-scale=0 --force-prefers-reduced-motion
+   --disable-background-networking --disable-sync
+   --disable-features=Translate,BackForwardCache,MediaRouter,OptimizationHints)
+if [ "${CHROME_MODE:-fast}" = "webgl" ]; then
+  F+=(--ignore-gpu-blocklist --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader)
+else
+  F+=(--disable-gpu)
+fi
+exec chromium "${F[@]}" "$@"
